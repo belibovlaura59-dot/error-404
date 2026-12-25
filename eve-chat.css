@@ -1,0 +1,56 @@
+
+/* ERROR 404 // E.V.E. private channel. Matches the existing FDIU terminal. */
+.eve-chat-nav{position:relative;color:#d99a94!important;border-left:2px solid #8f4d48!important}
+.eve-chat-nav small{display:block;font-size:9px;color:#ba807b;margin-top:4px;letter-spacing:1px}
+.eve-chat-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.eve-chat-heading h2{margin:8px 0;color:#d4e6d9}
+.eve-chat-signal{display:flex;align-items:center;gap:7px;color:#b2c8b8;font-size:10px;letter-spacing:1.1px}
+.eve-chat-signal i{width:7px;height:7px;background:#a2c9aa;border-radius:50%;box-shadow:0 0 7px #79ab85}
+.eve-chat-console{border:1px solid #3e5748;background:linear-gradient(145deg,#111b17,#080f0c);box-shadow:0 12px 28px #0005;min-width:0}
+.eve-chat-header{display:flex;align-items:center;gap:15px;border-bottom:1px solid #344b3d;padding:18px 20px;flex-wrap:wrap}
+.eve-chat-avatar{display:grid;place-content:center;grid-auto-flow:column;align-items:center;flex:0 0 57px;height:57px;border:1px solid #98635c;color:#e7b4ac;font:bold 12px "Courier New",monospace;letter-spacing:.9px;background:repeating-linear-gradient(0deg,#251918 0 3px,#1c1514 3px 5px)}
+.eve-chat-avatar span{color:#ad6560}
+.eve-chat-header h3{font-size:13px;line-height:1.4;margin:4px 0 6px;color:#e2c5bf}
+.eve-chat-header .overline{font-size:10px;color:#c47f77}
+#eve-relationship{font-size:10px;color:#9cb6a3;letter-spacing:.7px}
+.eve-chat-session{margin-left:auto;display:grid;gap:7px;text-align:right;font:10px "Courier New",monospace;color:#819e88}
+#eve-ai-mode{color:#e2bda1}
+.eve-chat-log{padding:20px;min-height:240px;max-height:470px;overflow:auto;display:flex;flex-direction:column;gap:14px;scrollbar-color:#435c4b #0e1511}
+.eve-chat-message{max-width:88%;min-width:0;border:1px solid #4c3c39;border-left:2px solid #ca837b;background:#201918;padding:11px 14px;align-self:flex-start}
+.eve-chat-message.analyst{align-self:flex-end;background:#17271e;border:1px solid #395745;border-right:2px solid #7aaf8b}
+.eve-chat-message .eve-chat-meta{font:10px "Courier New",monospace;letter-spacing:1px;color:#cf8c84;display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+.eve-chat-message.analyst .eve-chat-meta{color:#a4c9ae}
+.eve-chat-message p{font:13px/1.65 "Courier New",monospace;color:#e1d9d5;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.eve-chat-message.analyst p{color:#c9dfd0}
+.eve-typing{color:#c89289;padding:0 20px 12px;font-size:11px;letter-spacing:1px}
+.eve-typing span{animation:eve-chat-blink 1.2s steps(2,start) infinite}
+@keyframes eve-chat-blink{50%{opacity:.3}}
+.eve-chat-quick{display:flex;flex-wrap:wrap;gap:6px;padding:9px 20px 16px}
+.eve-chat-quick button{background:#151c18;border:1px solid #405747;color:#adc7b5;padding:7px 10px;font-size:10px;cursor:pointer}
+.eve-chat-quick button:hover:not(:disabled),.eve-chat-quick button:focus-visible{border-color:#96b19b;color:#e6f2e9}
+.eve-chat-form{padding:0 20px 18px}
+.eve-chat-label{display:block;color:#a4bba9;font-size:10px;letter-spacing:1px;margin-bottom:8px}
+.eve-chat-form>div{display:flex;gap:8px;align-items:stretch}
+.eve-chat-form input{min-width:0;flex:1;background:#090f0c;border:1px solid #45624d;color:#dce9df;padding:12px;font:13px "Courier New",monospace}
+.eve-chat-form input:focus{border-color:#a2caaa;outline:none}
+.eve-chat-form button,.eve-ai-actions button{background:#213a2a;border:1px solid #648b70;color:#cde8d4;font:bold 11px "Courier New",monospace;letter-spacing:.7px;cursor:pointer;padding:10px 12px}
+.eve-chat-form button:hover:not(:disabled),.eve-ai-actions button:hover:not(:disabled){background:#304b38;color:#fff}
+.eve-chat-console button:disabled,.eve-ai-actions button:disabled{opacity:.45;cursor:not-allowed}
+.eve-chat-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:12px 20px;border-top:1px solid #30483a;color:#8d9f91;font-size:9px;letter-spacing:.6px}
+.eve-ai-settings{margin-top:20px;border:1px solid #375040;background:#101b14}
+.eve-ai-settings summary{padding:14px 16px;cursor:pointer;font-size:11px;letter-spacing:.7px;color:#a7cbb0}
+.eve-ai-settings summary span{float:right;color:#c09f7b}
+.eve-ai-settings-body{padding:0 16px 16px;color:#b9c9bb;font-size:12px;line-height:1.7}
+.eve-ai-settings-body p{margin:0 0 12px}
+.eve-ai-actions{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.eve-ai-progress{background:#24372a;height:5px;margin:0 0 9px}
+#eve-ai-bar{background:#86b594;width:0;height:100%;transition:width .25s ease}
+#eve-ai-status{color:#c5d9ca;font-size:11px;overflow-wrap:anywhere}
+.eve-ai-note{color:#8da493;font-size:11px}
+@media(max-width:650px){.eve-chat-header,.eve-chat-log{padding:12px}.eve-chat-session{text-align:left;margin-left:0}.eve-chat-message{max-width:100%}.eve-chat-quick,.eve-chat-form,.eve-chat-footer{padding-left:12px;padding-right:12px}.eve-chat-form>div{flex-wrap:wrap}.eve-chat-form input{flex:1 0 100%}.eve-chat-form button{width:100%}}
+@media(prefers-reduced-motion:reduce){.eve-typing span{animation:none}.eve-ai-progress div{transition:none}}
+
+/* Explicit, visible local model activation and transparent diagnostic output. */
+#eve-ai-quick-start{border:1px solid #7caf8d;color:#c9e7d1;background:#1f3628;font:bold 10px "Courier New",monospace;padding:8px 10px;cursor:pointer;text-align:center}
+#eve-ai-quick-start:disabled{opacity:.62;cursor:default}
+.eve-ai-diagnostics{white-space:pre-wrap;overflow-wrap:anywhere;color:#c9a69e;background:#211918;border-left:2px solid #99605a;padding:8px 10px;font:11px/1.6 "Courier New",monospace}

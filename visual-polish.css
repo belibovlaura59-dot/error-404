@@ -1,0 +1,994 @@
+/* ERROR 404 // FDIU visual refinement.
+   Presentation only. Existing game states, visibility and mission behavior belong
+   to the original stylesheets and scripts. No extra assets or fonts required. */
+
+:root {
+    --console-ink: #e2eee4;
+    --console-muted: #a0b2a5;
+    --console-line: #354b3d;
+    --console-green: #a5dcb1;
+    --console-red: #d98a83;
+    --console-panel: #112019;
+    --console-shadow: 0 12px 28px rgba(0, 0, 0, .22);
+}
+
+body {
+    color: var(--console-ink);
+    scrollbar-color: #425c4a #0b120e;
+}
+
+:where(button, input, textarea, select, summary, a):focus-visible {
+    outline: 2px solid var(--console-green);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: #a5dcb1;
+    color: #0a150e;
+}
+
+/* Login: one compact authenticated station, with the original title identity. */
+#welcome-screen {
+    background:
+        radial-gradient(ellipse at 48% 42%, #182b1d 0, #0a130e 50%, #060b08 88%);
+}
+
+.welcome-container {
+    border-color: #486450;
+    background:
+        linear-gradient(100deg, rgba(112, 168, 125, .055), transparent 55%),
+        linear-gradient(155deg, #13201a, #0a120e 72%);
+    box-shadow: 0 24px 100px #0009, inset 0 0 46px #07100b66;
+}
+
+.welcome-container::before, .welcome-container::after {
+    color: #89a492;
+    letter-spacing: 1.1px;
+}
+
+#welcome-screen .glitch {
+    color: #b0edbd;
+    text-shadow: 1px 0 #a64943, -1px 0 #507f83, 0 0 26px #76cb8a2b;
+}
+
+#welcome-screen .subtitle {
+    color: #a5bbab;
+    letter-spacing: clamp(2px, .45vw, 6px);
+}
+
+#welcome-screen .agency-label {
+    color: #b5d4bc;
+    letter-spacing: clamp(1.2px, .25vw, 3px);
+    line-height: 1.5;
+}
+
+#welcome-screen .small-text {
+    color: #8da092;
+}
+
+#player-name {
+    border-color: #587360;
+    background: #09120d;
+}
+
+#player-name::placeholder {
+    color: #8a9e91;
+}
+
+#start-button, #mission-button {
+    background: #93ce9f;
+    color: #09130d;
+    border-color: #a9dbb1;
+    min-height: 44px;
+    padding: 13px 17px;
+    font-weight: 800;
+    box-shadow: inset 0 1px 0 #ddf0de66, 0 6px 18px #040b0677;
+}
+
+#start-button:hover, #mission-button:hover {
+    background: #bbeac4;
+    box-shadow: inset 0 1px 0 #e5f7e6a6, 0 8px 21px #6aad7d29;
+}
+
+/* Workstation frame: restrained technical grid, a distinct station rail. */
+#dashboard {
+    background:
+        radial-gradient(ellipse at 72% 0%, rgba(45, 78, 56, .15), transparent 56%),
+        #09110d;
+}
+
+#dashboard .top-bar {
+    flex-shrink: 0;
+    gap: 12px;
+    min-height: 66px;
+    height: auto;
+    padding: 14px clamp(14px, 2vw, 28px);
+    border-top: 2px solid #587b60;
+    border-bottom-color: #405d49;
+    background: #0e1912;
+    box-shadow: 0 11px 22px #040a0644;
+}
+
+#dashboard .logo {
+    color: #bbdfc3;
+    font-weight: 800;
+    letter-spacing: 2px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+#system-status {
+    color: #c5dbc9;
+    font-size: 11px;
+    letter-spacing: 1px;
+    line-height: 1.5;
+    padding: 7px 10px;
+    border: 1px solid #405e4c;
+    background: #132019;
+    overflow-wrap: anywhere;
+}
+
+#dashboard #clock {
+    border-left: 1px solid #354e3d;
+    padding-left: 14px;
+    color: #abcfb4;
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    letter-spacing: 1.3px;
+    white-space: nowrap;
+}
+
+.dashboard-layout {
+    grid-template-columns: 232px minmax(0,1fr);
+    align-items: stretch;
+}
+
+#dashboard .sidebar {
+    padding: 22px 12px 18px;
+    background: linear-gradient(180deg, #122019, #0c1510);
+    border-right-color: #304b39;
+}
+
+#dashboard .sidebar::before {
+    background: linear-gradient(180deg, #91bc9988, transparent 54%, #91bc9933);
+    opacity: .7;
+}
+
+.sidebar .agency-brand {
+    gap: 10px;
+    padding: 6px 8px 20px;
+}
+
+.sidebar .agency-emblem {
+    width: 43px;
+    height: 43px;
+    color: #b1e1be;
+    border-color: #719a7a;
+    background:
+        repeating-linear-gradient(135deg, transparent 0 4px, #8bb99610 4px 5px),
+        #182d1e;
+    box-shadow: inset 0 0 12px #405f4480;
+}
+
+.sidebar .agency-brand-info h2 {
+    color: #c0e7ca;
+}
+
+.sidebar .agency-brand-info p {
+    color: #9cb5a4;
+    font-size: 8px;
+    letter-spacing: .7px;
+    white-space: normal;
+}
+
+.sidebar .agency-security {
+    min-height: 33px;
+    border-color: #385743;
+    background: #16271c;
+    color: #acceaf;
+    margin: 0 2px 21px;
+    padding: 8px 9px;
+    letter-spacing: .8px;
+    font-size: 9px;
+}
+
+.sidebar .sidebar-title {
+    color: #a3b7a8;
+    letter-spacing: 1.6px;
+    margin: 0 2px 11px;
+    padding: 0 10px 10px;
+    border-bottom-color: #2c4534;
+}
+
+.sidebar .nav-button {
+    padding: 10px 20px 10px 10px;
+    min-height: 39px;
+    margin: 2px 0;
+    font-size: 10.5px;
+    color: #9eb2a4;
+    line-height: 1.5;
+    letter-spacing: .55px;
+    border-left: 2px solid transparent;
+    border-top: 1px solid transparent;
+    border-bottom: 1px solid transparent;
+}
+
+.sidebar .nav-button:not(.mission-locked):hover {
+    padding-left: 10px;
+    color: #daefde;
+    background: #203328;
+    border-left-color: #729a7b;
+}
+
+.sidebar .nav-button.active:not(.mission-locked) {
+    background: linear-gradient(90deg, #284835, #192b20);
+    border-left-color: #a0d9ac;
+    border-top-color: #34563d;
+    border-bottom-color: #34563d;
+    color: #e2f3e4;
+    box-shadow: inset 0 0 16px #60977319;
+}
+
+.sidebar .nav-button.active::after {
+    border-radius: 1px;
+    width: 5px;
+    height: 5px;
+    right: 9px;
+}
+
+.sidebar .nav-button.mission-locked {
+    opacity: .67;
+}
+
+.sidebar .nav-button.mission-locked:hover {
+    padding-left: 10px;
+    background: transparent;
+}
+
+.sidebar .mission-status {
+    margin: 5px 0 0;
+    opacity: 1;
+    letter-spacing: .55px;
+    font-size: 8.5px;
+}
+
+.sidebar .mission-status.locked {
+    color: #a1aa9f;
+}
+
+.sidebar .mission-status.locked .status-dot {
+    background: #75867a;
+    box-shadow: none;
+}
+
+.sidebar .eve-chat-nav {
+    margin-top: 14px;
+    background: #201b19;
+    border-top-color: #49332e;
+    border-bottom-color: #49332e;
+}
+
+.sidebar .eve-chat-nav.active:not(.mission-locked),
+.sidebar .eve-chat-nav:not(.mission-locked):hover {
+    background: linear-gradient(90deg, #382522, #201b19);
+    border-top-color: #65433c;
+    border-bottom-color: #65433c;
+    box-shadow: inset 0 0 15px #9e554311;
+}
+
+.sidebar .eve-chat-nav.active::after {
+    background: #da8c84;
+    box-shadow: 0 0 8px #d98a8388;
+}
+
+.sidebar .sidebar-bottom {
+    border-color: #385340;
+    padding: 14px 8px 0;
+    color: #9cb5a2;
+    overflow-wrap: anywhere;
+}
+
+.sidebar .sidebar-bottom strong {
+    font-size: 12px;
+    color: #c2e4ca;
+    letter-spacing: .8px;
+}
+
+#dashboard .main-content {
+    min-width: 0;
+    padding: clamp(20px, 3.5vw, 43px) clamp(20px, 3.5vw, 46px);
+    background: linear-gradient(95deg, #15251a2b, transparent 120px);
+}
+
+#dashboard .main-content > .content-section {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    min-width: 0;
+}
+
+#dashboard .main-content > .content-section > .overline,
+#dashboard .section-heading .overline {
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 1.7px;
+    color: #a9c0ae;
+}
+
+#dashboard .main-content > .content-section > h2,
+#dashboard .section-heading h2 {
+    font-size: clamp(21px, 2.35vw, 32px);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: .35px;
+    color: #dbeee0;
+    overflow-wrap: anywhere;
+}
+
+#dashboard .section-heading {
+    padding-bottom: 19px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #344c3b;
+    align-items: flex-end;
+}
+
+#dashboard .section-heading .status-indicator {
+    color: #afdabb;
+    border: 1px solid #3b5743;
+    background: #15251a;
+    padding: 8px 10px;
+    line-height: 1.4;
+    white-space: normal;
+}
+
+/* Visual hierarchy: mission briefs have a restrained alert edge, supporting
+   records have a more neutral border, and a clear typographic scale. */
+#dashboard :is(.welcome-card, .info-card, .mission-preview) {
+    background: linear-gradient(150deg, #18291e, #111d16);
+    border-color: #3f5a47;
+    padding: clamp(17px, 2.5vw, 26px);
+    box-shadow: var(--console-shadow);
+}
+
+#dashboard .welcome-card {
+    border-left-color: #87b794;
+}
+
+#dashboard :is(.welcome-card, .mission-preview) h3 {
+    color: #c5e6cc;
+    font-size: 17px;
+    letter-spacing: .3px;
+    line-height: 1.5;
+}
+
+#dashboard .info-grid {
+    gap: 13px;
+}
+
+#dashboard .info-card {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+}
+
+#dashboard .info-card::after {
+    content: "";
+    position: absolute;
+    width: 32px;
+    height: 8px;
+    right: 9px;
+    top: 10px;
+    background: repeating-linear-gradient(90deg, #70977c61 0 2px, transparent 2px 6px);
+    pointer-events: none;
+}
+
+#dashboard .info-card p:first-child {
+    margin-right: 18px;
+}
+
+#dashboard .info-card h2 {
+    color: #b6e2c0;
+    font-size: clamp(20px,2.25vw,28px);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    letter-spacing: .5px;
+}
+
+#dashboard .info-card > p:last-child {
+    color: #9eb7a5;
+    line-height: 1.5;
+    font-size: 11px;
+}
+
+#dashboard :is(.welcome-card, .mission-preview, .info-card, .mission-description, .records-heading) .overline {
+    color: #9eb9a6;
+    letter-spacing: 1.15px;
+    line-height: 1.5;
+}
+
+#dashboard :is(.welcome-card > p:last-child, .mission-preview > p:last-of-type, .mission-description > p:not(.overline), .terminal-description) {
+    color: #b2c4b7;
+    font-size: 13px;
+    line-height: 1.85;
+}
+
+#dashboard .mission-description {
+    padding: clamp(18px, 2.2vw, 27px);
+    border: 1px solid #3d5445;
+    border-left: 3px solid #b66e65;
+    background: linear-gradient(100deg, #35201a66, transparent 52%), linear-gradient(145deg, #17231b, #111b15);
+    box-shadow: var(--console-shadow);
+    margin-top: 18px;
+}
+
+#dashboard .mission-description h3 {
+    font-size: clamp(15px, 1.6vw, 19px);
+    color: #e0a49b;
+    letter-spacing: .35px;
+    line-height: 1.45;
+}
+
+#dashboard .mission-instruction {
+    color: #b8dcbe !important;
+}
+
+#dashboard .main-content > .content-section > .mission-status {
+    color: #a9c7b1;
+    font-size: 10px;
+    opacity: 1;
+    margin: 12px 0;
+    letter-spacing: .9px;
+}
+
+#dashboard .mission-difficulty {
+    border-color: #3b5644;
+    border-left-color: #89b396;
+    padding: 13px 15px;
+    background: linear-gradient(100deg, #203126, #111c15);
+    min-width: 0;
+}
+
+#dashboard .mission-difficulty .difficulty-track {
+    gap: 4px;
+}
+
+#dashboard .mission-difficulty .difficulty-track i {
+    border-radius: 1px;
+    height: 6px;
+}
+
+#dashboard .records-heading {
+    margin: 25px 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #3a5141;
+}
+
+#dashboard .records-heading h3 {
+    color: #b9d8bd;
+    font-size: 12px;
+    letter-spacing: .8px;
+}
+
+#dashboard .records-heading span,
+#dashboard .records-instruction {
+    color: #94af9c;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+#dashboard :is(.account-card, .node-card, .classified-file, .archive-file) {
+    border-radius: 0;
+    min-width: 0;
+    color: #deebe0;
+    border-color: #385242;
+    background: linear-gradient(155deg, #17291f, #101b15);
+    box-shadow: 0 5px 15px #040a0655;
+    padding: clamp(14px, 1.8vw, 21px);
+    text-align: left;
+}
+
+#dashboard :is(.account-card, .node-card, .classified-file, .archive-file) strong {
+    color: #cfe2d2;
+    display: block;
+    font-size: 14px;
+    line-height: 1.45;
+    letter-spacing: .6px;
+    overflow-wrap: anywhere;
+}
+
+#dashboard :is(.account-card, .node-card, .classified-file, .archive-file) small,
+#dashboard :is(.account-card, .node-card) :is(.account-status,.node-status) {
+    color: #a1b9a8;
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: .4px;
+    overflow-wrap: anywhere;
+}
+
+#dashboard :is(.account-card, .node-card, .classified-file, .archive-file):not(:disabled):hover {
+    background: linear-gradient(155deg, #21352a, #15241b);
+    border-color: #82ad8e;
+    box-shadow: 0 7px 19px #040a0677;
+    transform: translateY(-1px);
+}
+
+#dashboard :is(.account-card.selected, .node-card.examined, .classified-file.file-inspected, .archive-file.unlocked) {
+    border-color: #719b7e;
+    background: linear-gradient(140deg, #253c2d, #13221a);
+}
+
+#dashboard .node-card.suspicious {
+    border-color: #bc776e;
+}
+
+#dashboard .archive-file:disabled {
+    opacity: .62;
+    background: #121b16;
+}
+
+#dashboard :is(.diagnostics-start,.countdown-panel) {
+    position: relative;
+    border-color: #76524b;
+    background:
+        repeating-linear-gradient(135deg, transparent 0 12px, #df8d7f06 12px 13px),
+        linear-gradient(120deg, #2b1d1a, #1a1714);
+    box-shadow: 0 10px 23px #0004;
+    padding: 20px;
+}
+
+#dashboard #countdown {
+    font-variant-numeric: tabular-nums;
+    color: #f09f94;
+    font-size: clamp(38px, 6vw, 62px);
+    letter-spacing: .13em;
+    text-shadow: 0 0 18px #dd6e6044;
+    line-height: 1.25;
+}
+
+#dashboard #countdown-message {
+    color: #e5a39a;
+    font-size: 11px;
+    line-height: 1.6;
+    letter-spacing: .8px;
+    overflow-wrap: anywhere;
+}
+
+#dashboard .countdown-track {
+    height: 7px;
+    background: #3a2621;
+    border: 1px solid #76524b;
+}
+
+#dashboard #countdown-bar {
+    background: linear-gradient(90deg, #ad6157, #eb9888);
+}
+
+#dashboard :is(.decision-button,.investigation-choice,.answer-button):not(.danger-choice) {
+    min-height: 44px;
+    background: #17271d;
+    border-color: #5a7b64;
+    color: #c8dfce;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+#dashboard :is(.decision-button,.investigation-choice,.answer-button):not(.danger-choice):not(:disabled):hover {
+    background: #294536;
+    border-color: #91b99b;
+    color: #e5f1e7;
+}
+
+#dashboard :is(.decision-button.danger-choice,.action-button):not(:disabled) {
+    background: #291e1b;
+    border-color: #a56b62;
+    color: #f0b2a8;
+    min-height: 44px;
+}
+
+#dashboard :is(.decision-button.danger-choice,.action-button):not(:disabled):hover {
+    background: #58372f;
+    border-color: #d38d82;
+    color: #fff0eb;
+}
+
+#dashboard .eve-message {
+    border-left-color: #ce7d74;
+    background: linear-gradient(105deg, #382421, #211917);
+    color: #e5b2ac;
+    box-shadow: inset 0 0 18px #1a0b0966;
+}
+
+#dashboard .mission-footer {
+    border-top: 1px solid #304735;
+    color: #95b09c;
+    padding-top: 13px;
+    line-height: 1.5;
+    flex-wrap: wrap;
+}
+
+/* Keep the current classified dossier rail, but make it feel part of the
+   same monitor. No change to evidence redactions or document text. */
+#dashboard .case-document-body {
+    color: #dceadd;
+    background-image: linear-gradient(120deg, #21332666, transparent 48%),
+                      repeating-linear-gradient(0deg, #98c2a103 0 1px, transparent 1px 5px);
+}
+
+/* Evidence board keeps the physical paper notes for contrast. */
+#dashboard .evidence-topbar {
+    border-color: #3d5743;
+    background: #132018;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#dashboard .evidence-board {
+    border-color: #56564b;
+    box-shadow: 0 13px 28px #0005, inset 0 0 48px #080b0888;
+}
+
+#dashboard .evidence-details {
+    border-color: #405b48;
+    box-shadow: var(--console-shadow);
+}
+
+#dashboard .evidence-details .overline {
+    color: #a4c3ab;
+}
+
+#dashboard .evidence-details p:not(.overline) {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #bdd0c1;
+}
+
+#dashboard .case-connection-controls button {
+    min-height: 35px;
+    line-height: 1.4;
+}
+
+#dashboard .chronology-toggle {
+    color: #b8e0c1;
+    letter-spacing: .8px;
+    min-height: 39px;
+}
+
+/* Terminal/chat: visibly different voices, same monitor construction. */
+#dashboard :is(.terminal-window,.eve-chat-console) {
+    border-color: #3f604a;
+    box-shadow: var(--console-shadow), inset 0 0 20px #3c65461a;
+}
+
+#dashboard :is(.terminal-header,.eve-chat-header) {
+    border-bottom-color: #3d5747;
+    background: #192b20;
+}
+
+#dashboard .terminal-output {
+    background: radial-gradient(ellipse at 15% 0%, #21332633, transparent 62%), #08110c;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+    color: #d7e6d9;
+    scrollbar-color: #415f49 #0b140f;
+}
+
+#dashboard .terminal-system {
+    color: #add8b6;
+}
+
+#dashboard :is(.terminal-warning,.terminal-eve) {
+    color: #eca49b;
+}
+
+#dashboard .terminal-input-area {
+    min-height: 55px;
+    background: #15261b;
+    border-top-color: #3d5747;
+}
+
+#dashboard .terminal-input-area input:focus-visible {
+    outline: 1px solid #b5dabc;
+    outline-offset: 5px;
+}
+
+#dashboard .eve-chat-message {
+    border-left-width: 2px;
+    background: #2b201e;
+    line-height: 1.65;
+}
+
+#dashboard .eve-chat-message.analyst {
+    background: #1b3021;
+    border-left-width: 1px;
+}
+
+#dashboard .eve-chat-message p {
+    color: #eadbd7;
+}
+
+#dashboard .eve-chat-message.analyst p {
+    color: #d5e8d9;
+}
+
+#dashboard :is(.eve-chat-form button,.eve-ai-actions button,.eve-chat-quick button) {
+    min-height: 36px;
+    line-height: 1.4;
+}
+
+#dashboard .notification {
+    background: #16251b;
+    border-color: #3b5743;
+}
+
+#dashboard footer {
+    background: #0e1912;
+    border-color: #304735;
+    color: #9eb5a3;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    line-height: 1.5;
+}
+
+/* Desktop scroll chrome is only sticky where there is room. */
+@media (min-width: 901px) {
+    html {
+        scroll-padding-top: 82px;
+    }
+    #dashboard .top-bar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+    }
+    #dashboard .sidebar {
+        position: sticky;
+        top: 66px;
+        align-self: start;
+        max-height: calc(100vh - 66px);
+        min-height: min(640px, calc(100vh - 66px));
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+}
+
+/* Avoid compressing the evidence wall and dense mission grids into thin
+   columns on laptop screens. Existing note controls stay available below. */
+@media (max-width: 1450px) {
+    #dashboard .evidence-workspace {
+        grid-template-columns: minmax(0,1fr);
+    }
+}
+
+@media (min-width: 651px) and (max-width: 1000px) {
+    .dashboard-layout {
+        grid-template-columns: 194px minmax(0,1fr);
+    }
+    #dashboard .main-content {
+        padding: 24px;
+    }
+    #dashboard .sidebar {
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+    #dashboard .info-grid {
+        grid-template-columns: minmax(0,1fr);
+    }
+    #dashboard :is(.node-grid,.classified-files) {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (min-width: 651px) and (max-width: 850px) {
+    #dashboard .node-grid {
+        grid-template-columns: minmax(0,1fr);
+    }
+    #dashboard .evidence-board {
+        min-height: auto;
+    }
+    #dashboard .evidence-wall {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 24px 12px;
+        min-height: auto;
+        padding: 25px 6px;
+    }
+    #dashboard .evidence-node.sticky-note {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        width: 100%;
+        min-height: 175px;
+    }
+    #dashboard :is(.evidence-threads,.wall-annotation,.wall-stamp) {
+        display: none;
+    }
+    #dashboard .eve-note {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        width: 100%;
+        grid-column: 1/-1;
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-layout {
+        grid-template-columns: minmax(0,1fr);
+    }
+    #dashboard .top-bar {
+        padding: 12px;
+        flex-wrap: wrap;
+        gap: 10px 12px;
+        min-height: 0;
+    }
+    #dashboard .logo {
+        font-size: 12px;
+    }
+    #system-status {
+        font-size: 10px;
+        order: 3;
+        width: 100%;
+    }
+    #dashboard #clock {
+        font-size: 11px;
+        margin-left: auto;
+    }
+    #dashboard .sidebar {
+        padding: 15px 12px 18px;
+    }
+    #dashboard .main-content {
+        padding: 23px 13px;
+    }
+    #dashboard .section-heading {
+        align-items: flex-start;
+    }
+    #dashboard :is(.account-grid,.node-grid,.classified-files) {
+        grid-template-columns: minmax(0,1fr);
+    }
+    #dashboard .eve-note {
+        position: relative;
+        top: auto;
+        right: auto;
+        bottom: auto;
+        left: auto;
+        width: 100%;
+        grid-column: 1/-1;
+    }
+    #dashboard :is(.terminal-input-area,.eve-chat-form) {
+        padding-left: 13px;
+        padding-right: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    #dashboard .evidence-wall {
+        grid-template-columns: minmax(0,1fr);
+    }
+}
+
+/* Never add continuous flashing; respect motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+    }
+    #welcome-screen .glitch,
+    #dashboard .security-indicator,
+    #dashboard .mission-status .status-dot,
+    #dashboard .eve-typing span {
+        animation: none !important;
+    }
+    #dashboard :is(.nav-button,.account-card,.node-card,.classified-file,.archive-file) {
+        transition: none !important;
+    }
+    #dashboard :is(.account-card,.node-card,.classified-file,.archive-file):hover,
+    #start-button:hover, #mission-button:hover {
+        transform: none !important;
+    }
+}
+
+
+/* Sidebar legibility: preserve natural row heights, even in short viewports. */
+#dashboard .sidebar {
+    min-width: 0;
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
+}
+#dashboard .sidebar > * {
+    flex-shrink: 0;
+    min-width: 0;
+}
+#dashboard .sidebar .nav-button {
+    height: auto;
+    flex: 0 0 auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+    letter-spacing: .35px;
+    line-height: 1.45;
+    padding-top: 9px;
+    padding-bottom: 9px;
+}
+#dashboard .sidebar .mission-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "code status" "title title";
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 5px;
+    padding-right: 10px;
+    min-height: 55px;
+}
+#dashboard .sidebar .nav-mission-code {
+    grid-area: code;
+    font-size: 9px;
+    font-weight: bold;
+    line-height: 1.3;
+    color: #92b59c;
+    letter-spacing: .25px;
+}
+#dashboard .sidebar .mission-nav .nav-label {
+    grid-area: title;
+    min-width: 0;
+    font-size: 11px;
+    line-height: 1.45;
+    letter-spacing: .35px;
+}
+#dashboard .sidebar .mission-nav .mission-status {
+    grid-area: status;
+    margin: 0;
+    padding: 0;
+    justify-self: end;
+    gap: 4px;
+    white-space: nowrap;
+    font-size: 8.5px;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+#dashboard .sidebar .mission-nav.active::after {
+    display: none;
+}
+#dashboard .sidebar .agency-brand-info {
+    min-width: 0;
+}
+#dashboard .sidebar .agency-brand-info p {
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+#dashboard .sidebar .sidebar-bottom {
+    margin-top: auto;
+    padding-top: 14px;
+    min-height: 82px;
+}
+#dashboard .sidebar .eve-chat-nav small {
+    white-space: normal;
+    line-height: 1.45;
+    letter-spacing: .35px;
+}
+@media (min-width: 1001px) {
+    .dashboard-layout {
+        grid-template-columns: 244px minmax(0, 1fr);
+    }
+}
+@media (min-width: 651px) and (max-width: 1000px) {
+    .dashboard-layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+}
+@media (min-width: 901px) {
+    #dashboard .sidebar {
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+    }
+}
+@media (max-width: 650px) {
+    #dashboard .sidebar {
+        scrollbar-gutter: auto;
+    }
+    #dashboard .sidebar .sidebar-bottom {
+        margin-top: 15px;
+    }
+}

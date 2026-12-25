@@ -1,0 +1,1447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERROR 404 | FDIU</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="eve-chat.css">
+    <link rel="stylesheet" href="visual-polish.css">
+    <link rel="stylesheet" href="narrative-polish.css">
+    <link rel="stylesheet" href="ending-cinematics.css">
+    <style>
+      .mission-difficulty{display:grid;grid-template-columns:1fr auto;gap:7px 15px;align-items:center;margin:14px 0 22px;padding:12px 15px;border:1px solid #30443a;border-left:3px solid #89ac92;background:#101a16;color:#c9d8cd}
+      .mission-difficulty>div:first-child{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.mission-difficulty span{font-size:10px;letter-spacing:1.4px;color:#9ab29f}.mission-difficulty strong{font-size:12px;letter-spacing:1px}
+      .mission-difficulty p{grid-column:1/-1;margin:0;font-size:12px;line-height:1.5;color:#bacfc1}.difficulty-track{display:flex;gap:4px}.difficulty-track i{width:19px;height:5px;background:#2c4034}.difficulty-track i.lit{background:#a4c5ad}
+      #mission02-section .difficulty-track i.lit,#mission03-section .difficulty-track i.lit,#mission04-section .difficulty-track i.lit{background:#c8a66c}
+      .case-evidence-options{margin:14px 0;padding:12px 14px;border:1px solid #415748;color:#c7d6cb;display:grid;gap:8px;min-width:0}
+      .case-evidence-options legend{padding:0 7px;color:#9cbaa7;font:bold 10px "Courier New",monospace;letter-spacing:1.1px}
+      .case-evidence-options label{display:flex;gap:9px;align-items:start;line-height:1.4;font-size:12px;cursor:pointer}
+      .case-evidence-options input{margin-top:2px;accent-color:#7caf89;flex:none}
+      #personnel-reviewed{display:block;margin-top:7px;color:#a2c5ae;font-size:11px}.case-decision-context,.case-protocol-hint{border-left:2px solid #ad8955;padding:9px 12px;margin:12px 0;color:#d7c59f;background:#221d15;font-size:11px;line-height:1.6}
+      #hidden-protocol:disabled{opacity:.65;cursor:not-allowed;border-style:dashed}#hidden-protocol:not(:disabled){border-color:#c49a55;color:#edd2a2}
+      #new-investigation{margin-top:20px}
+      .case-connection-controls{margin-top:18px;display:grid;gap:5px}.case-connection-controls button{padding:7px 9px;text-align:left;background:#18241c;border:1px solid #526758;color:#cde1d2;font:11px "Courier New",monospace;cursor:pointer}.case-connection-controls button:disabled{opacity:.45;cursor:not-allowed}.case-connection-controls button:not(:disabled):hover,.case-connection-controls button:focus-visible{border-color:#a7c7ae;color:#fff}
+      @media(max-width:550px){.mission-difficulty{grid-template-columns:1fr}.mission-difficulty p{grid-column:auto}}
+    </style>
+</head>
+<body>
+
+    <!-- OPENING SCREEN -->
+    <section id="welcome-screen" class="screen">
+        <div class="welcome-container">
+
+            <div class="agency-label">
+                FEDERAL DIGITAL INVESTIGATION UNIT
+            </div>
+
+            <h1 class="glitch" data-text="ERROR 404">ERROR 404</h1>
+
+            <p class="subtitle">CLASSIFIED SYSTEM ACCESS</p>
+
+            <div class="welcome-message">
+                <p>WELCOME, NEW ANALYST.</p>
+                <p>IDENTITY VERIFICATION REQUIRED.</p>
+            </div>
+
+            <input
+                type="text"
+                id="player-name"
+                placeholder="ENTER YOUR NAME..."
+                maxlength="20"
+                autocomplete="off"
+            >
+
+            <button id="start-button">
+                INITIALIZE SYSTEM
+            </button>
+
+            <p class="small-text">UNAUTHORIZED ACCESS IS PROHIBITED</p>
+
+        </div>
+    </section>
+
+
+    <!-- MAIN DASHBOARD -->
+    <section id="dashboard" class="screen hidden">
+
+        <header class="top-bar">
+            <div class="logo">FDIU <span>//</span> TERMINAL</div>
+            <div id="system-status">SYSTEM: ONLINE</div>
+            <div id="clock">00:00:00</div>
+        </header>
+
+        <div class="dashboard-layout">
+
+
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <!-- FDIU AGENCY IDENTITY -->
+    <div class="agency-brand">
+
+        <div class="agency-emblem">
+            <span>F</span>
+            <span class="emblem-slash">/</span>
+            <span>D</span>
+        </div>
+
+        <div class="agency-brand-info">
+            <h2>FDIU</h2>
+            <p>DIGITAL INVESTIGATION</p>
+        </div>
+
+    </div>
+
+    <div class="agency-security">
+        <span class="security-indicator"></span>
+        SECURE NETWORK
+        <span class="security-code">04</span>
+    </div>
+
+    <div class="sidebar-title">MAIN MENU</div>
+
+
+    <button class="nav-button active" data-section="overview">
+        OVERVIEW
+    </button>
+
+
+<button class="nav-button mission-nav" data-section="missions">
+    <span class="nav-mission-code">MISSION 01</span>
+    <span class="nav-label">THE FIRST ANOMALY</span>
+    <span class="mission-status available" id="status-mission01">
+        <span class="status-dot"></span> AVAILABLE
+    </span>
+</button>
+
+<button class="nav-button mission-nav" data-section="mission02">
+    <span class="nav-mission-code">MISSION 02</span>
+    <span class="nav-label">THE COUNTDOWN</span>
+    <span class="mission-status locked" id="status-mission02">
+        <span class="status-dot"></span> LOCKED
+    </span>
+</button>
+
+<button class="nav-button mission-nav" data-section="mission03">
+    <span class="nav-mission-code">MISSION 03</span>
+    <span class="nav-label">UNKNOWN USER</span>
+    <span class="mission-status locked" id="status-mission03">
+        <span class="status-dot"></span> LOCKED
+    </span>
+</button>
+
+<button class="nav-button mission-nav" data-section="mission04">
+    <span class="nav-mission-code">FINAL MISSION</span>
+    <span class="nav-label">THE LAST COMMAND</span>
+    <span class="mission-status locked" id="status-mission04">
+        <span class="status-dot"></span> LOCKED
+    </span>
+</button>
+
+
+    <button class="nav-button" data-section="evidence">
+        EVIDENCE MATRIX
+    </button>
+
+    <button class="nav-button" data-section="files">
+        INVESTIGATION FILES
+    </button>
+
+    <button class="nav-button" data-section="terminal">
+        TERMINAL
+    </button>
+
+    <button class="nav-button eve-chat-nav" data-section="evechat">
+        PRIVATE TRANSMISSION
+        <small>E.V.E. // UNKNOWN SIGNAL</small>
+    </button>
+
+    <div class="sidebar-bottom">
+        <p>ANALYST</p>
+        <strong id="analyst-name">UNKNOWN</strong>
+        <p>ACCESS LEVEL: 01</p>
+    </div>
+</aside>
+
+
+
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+
+                <div id="overview-section" class="content-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="overline">SECURE CONNECTION ESTABLISHED</p>
+                            <h2>Welcome, <span id="dashboard-name">Analyst</span>.</h2>
+                        </div>
+
+                        <div class="status-indicator">
+                            <span class="status-dot"></span>
+                            SYSTEM OPERATIONAL
+                        </div>
+                    </div>
+
+                    <div class="welcome-card">
+                        <p class="overline">SYSTEM MESSAGE // 001</p>
+                        <h3>YOUR SHIFT HAS BEGUN.</h3>
+                        <p>
+                            You have been assigned to the Digital Threat
+                            Investigation Division. Review your incoming
+                            assignments and investigate all suspicious activity.
+                        </p>
+                    </div>
+
+                    <div class="info-grid">
+
+                        <div class="info-card">
+                            <p class="overline">ACTIVE MISSIONS</p>
+                            <h2>03</h2>
+                            <p>Awaiting investigation</p>
+                        </div>
+
+                        <div class="info-card">
+                            <p class="overline">SECURITY LEVEL</p>
+                            <h2>STABLE</h2>
+                            <p>All systems operational</p>
+                        </div>
+
+                        <div class="info-card">
+                            <p class="overline">UNKNOWN PROCESSES</p>
+                            <h2 id="unknown-count">00</h2>
+                            <p>Detected in network</p>
+                        </div>
+
+                    </div>
+
+                    <div class="mission-preview">
+                        <p class="overline">NEXT ASSIGNMENT</p>
+                        <h3>MISSION 01 // THE FIRST ANOMALY</h3>
+                        <p>
+                            Suspicious activity detected in a restricted
+                            database. Immediate investigation required.
+                        </p>
+                        <button id="mission-button">VIEW ASSIGNMENT</button>
+                    </div>
+
+                </div>
+
+
+                <!-- OTHER SECTIONS: PLACEHOLDERS FOR NOW -->
+               
+
+<div id="missions-section" class="content-section hidden">
+
+    <p class="overline">INVESTIGATION DIVISION // CASE 001</p>
+    <h2>THE FIRST ANOMALY</h2>
+    <div class="mission-difficulty">
+        <div><span>OPERATION 01 / 04</span><strong>FOUNDATION</strong></div>
+        <div class="difficulty-track" aria-label="Difficulty 1 of 4"><i class="lit"></i><i></i><i></i><i></i></div>
+        <p>Compare personnel records and select two supporting clues. No timer.</p>
+    </div>
+
+    <div class="mission-status">
+        <span class="status-dot"></span>
+        ACTIVE INVESTIGATION
+    </div>
+
+    <div class="mission-description">
+        <p class="overline">INCIDENT REPORT // 001-A</p>
+        <h3>UNAUTHORIZED DATABASE ACCESS</h3>
+
+        <p>
+            At 03:14 AM, a restricted FDIU database was accessed.
+            Four personnel records were recovered during the investigation period.
+            Review the personnel records and determine which account requires
+            further investigation.
+        </p>
+
+        <p class="mission-instruction">
+            YOUR TASK: Examine the employee records and submit an investigation report.
+        </p>
+    </div>
+
+    <div class="records-heading">
+        <h3>EMPLOYEE DATABASE</h3>
+        <span>FILE: PERSONNEL_RECORDS_001</span>
+    </div>
+
+    <p class="records-instruction">
+        Review all four files before submission. Cross-check the incident timestamp and access status. <span id="personnel-reviewed">0 / 4 REVIEWED</span>
+    </p>
+
+    <div class="account-grid">
+
+        <button class="account-card" data-account="carter">
+            <span class="account-icon">[01]</span>
+            <strong>J. CARTER</strong>
+            <small>DATABASE ADMINISTRATOR</small>
+            <span class="account-status">STATUS: ACTIVE</span>
+        </button>
+
+        <button class="account-card" data-account="morgan">
+            <span class="account-icon">[02]</span>
+            <strong>M. MORGAN</strong>
+            <small>NETWORK SPECIALIST</small>
+            <span class="account-status">STATUS: RECORD AVAILABLE</span>
+        </button>
+
+        <button class="account-card" data-account="reed">
+            <span class="account-icon">[03]</span>
+            <strong>A. REED</strong>
+            <small>SECURITY ANALYST</small>
+            <span class="account-status">STATUS: ACTIVE</span>
+        </button>
+
+        <button class="account-card" data-account="parker">
+            <span class="account-icon">[04]</span>
+            <strong>S. PARKER</strong>
+            <small>DATA SPECIALIST</small>
+            <span class="account-status">STATUS: ACTIVE</span>
+        </button>
+
+    </div>
+
+    <!-- DOCUMENT VIEWER -->
+
+    <div id="report-viewer" class="report-viewer case-document hidden">
+
+        <div class="document-header">
+            <div>
+                <p class="overline">CLASSIFIED PERSONNEL DOCUMENT</p>
+                <h3 id="report-name">EMPLOYEE REPORT</h3>
+            </div>
+
+            <button id="close-report" class="close-button">RETURN TO FILES [X]</button>
+        </div>
+
+        <div id="report-content" class="report-content case-document-body"></div>
+
+        <div class="submission-area">
+            <p class="overline">INVESTIGATION SUBMISSION</p>
+
+            <h3>WHY SHOULD THIS ACCOUNT BE INVESTIGATED?</h3>
+
+            <p>
+                Explain which details in this report make the account suspicious.
+                Support your conclusion with evidence.
+            </p>
+
+            <fieldset class="case-evidence-options">
+                <legend>ATTACH TWO VERIFIED CLUES</legend>
+                <label><input type="checkbox" name="case01-clue" value="timestamp"> Login matches the 03:14 incident</label>
+                <label><input type="checkbox" name="case01-clue" value="archived"> Account was retired before the login</label>
+                <label><input type="checkbox" name="case01-clue" value="office"> Connection originated from the FDIU office</label>
+                <label><input type="checkbox" name="case01-clue" value="routine"> Normal morning shift activity</label>
+                <label><input type="checkbox" name="case01-clue" value="external"> External connection and subsequent record change</label>
+            </fieldset>
+            <textarea
+                id="investigation-reason"
+                placeholder="ENTER YOUR INVESTIGATION NOTES..."
+                rows="4"
+                maxlength="500"
+            ></textarea>
+
+            <button id="submit-investigation">
+                SEND FOR INVESTIGATION
+            </button>
+
+            <p id="submission-feedback" class="submission-feedback hidden"></p>
+        </div>
+
+    </div>
+
+    <!-- MISSION COMPLETION -->
+
+    <div id="mission-complete" class="mission-complete hidden">
+        <p class="overline">INVESTIGATION REPORT // ACCEPTED</p>
+        <h3>CASE 001 SUBMITTED</h3>
+        <p>
+            Your report has been successfully submitted.
+            Awaiting further instructions...
+        </p>
+    </div>
+
+    <div class="mission-footer">
+        <span>CASE 001 // CLASSIFIED</span>
+        <span>FDIU SECURITY LEVEL 01</span>
+    </div>
+
+</div>
+
+
+<!-- MISSION 02 - THE COUNTDOWN -->
+
+<div id="mission02-section" class="content-section hidden">
+
+    <p class="overline">INVESTIGATION DIVISION // CASE 002</p>
+    <h2>THE COUNTDOWN</h2>
+    <div class="mission-difficulty">
+        <div><span>OPERATION 02 / 04</span><strong>TIME PRESSURE</strong></div>
+        <div class="difficulty-track" aria-label="Difficulty 2 of 4"><i class="lit"></i><i class="lit"></i><i></i><i></i></div>
+        <p>Compare technical logs and make an evidence-based decision before the countdown expires.</p>
+    </div>
+
+    <div class="mission-status warning-status">
+        <span class="status-dot"></span>
+        CRITICAL SYSTEM ALERT
+    </div>
+
+    <div class="mission-description">
+        <p class="overline">EMERGENCY REPORT // 002-B</p>
+        <h3>INFRASTRUCTURE BREACH DETECTED</h3>
+
+        <p>
+            At 02:47 AM, an unauthorized command was detected
+            inside the FDIU infrastructure network.
+
+            The command appears to target the city's emergency
+            power distribution system.
+        </p>
+
+        <p class="mission-instruction">
+            YOUR TASK: Examine the three network nodes and identify
+            the source of the unauthorized command.
+        </p>
+        </div>
+
+    <!-- START DIAGNOSTICS -->
+    <div class="diagnostics-start">
+        <p class="records-instruction">
+            WARNING: INITIATING DIAGNOSTICS WILL ACTIVATE THE EMERGENCY COUNTDOWN.
+        </p>
+        <button id="start-diagnostics" class="action-button">
+            INITIATE DIAGNOSTICS →
+        </button>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-panel hidden">
+
+            <p class="overline">TIME REMAINING</p>
+
+    <div id="countdown">01:30</div>
+
+    <div class="countdown-track">
+        <div id="countdown-bar"></div>
+    </div>
+
+    <p id="countdown-message">SYSTEM SHUTDOWN IMMINENT</p>
+
+    <!-- NETWORK NODES -->
+
+    <div class="records-heading">
+        <h3>NETWORK DIAGNOSTICS</h3>
+        <span>FILE: INFRASTRUCTURE_002</span>
+    </div>
+
+    <p class="records-instruction">
+        SELECT EACH NODE TO EXAMINE ITS DIAGNOSTIC REPORT. MATCH THE INCIDENT TIMESTAMP <strong>02:47 AM</strong> AND THE EMERGENCY NETWORK DESTINATION.
+    </p>
+
+    <div class="node-grid">
+
+        <button class="node-card" data-node="node1">
+            <span class="node-number">[01]</span>
+            <strong>NODE 01</strong>
+            <small>POWER RELAY</small>
+            <span class="node-status">STATUS: STABLE</span>
+        </button>
+
+        <button class="node-card" data-node="node2">
+            <span class="node-number">[02]</span>
+            <strong>NODE 02</strong>
+            <small>BACKUP CONTROL</small>
+            <span class="node-status">STATUS: UNVERIFIED</span>
+        </button>
+
+        <button class="node-card" data-node="node3">
+            <span class="node-number">[03]</span>
+            <strong>NODE 03</strong>
+            <small>ARCHIVE SERVER</small>
+            <span class="node-status">STATUS: RESTRICTED</span>
+        </button>
+
+    </div>
+
+    <!-- NODE REPORT -->
+
+    <div id="node-report" class="report-viewer case-document hidden">
+
+        <div class="document-header">
+            <div>
+                <p class="overline">NETWORK DIAGNOSTIC REPORT</p>
+                <h3 id="node-report-name">NODE REPORT</h3>
+            </div>
+
+            <button id="close-node-report" class="close-button">
+                RETURN TO FILES [X]
+            </button>
+        </div>
+
+        <div id="node-report-content" class="report-content case-document-body"></div>
+
+    </div>
+
+    <!-- FINAL DECISION -->
+
+    <div id="node-decision" class="submission-area hidden">
+
+        <p class="overline">FINAL AUTHORIZATION // 002-C</p>
+
+        <h3>SELECT THE NODE TO ISOLATE</h3>
+
+        <p>
+            FDIU has issued an emergency instruction:
+            isolate NODE 03 immediately.
+
+            However, the diagnostic evidence may suggest otherwise.
+        </p>
+
+        <div id="eve-message" class="eve-message hidden">
+            <p class="overline">UNKNOWN USER // PRIVATE MESSAGE</p>
+            <p>
+                Check the request signature, not the warning color.
+                One record contains a deletion request. The other contains a command to the emergency network.
+                Don't let them confuse you.
+            </p>
+        </div>
+
+        <p class="records-instruction">
+            CHOOSE YOUR ACTION:
+        </p>
+
+        <fieldset class="case-evidence-options">
+            <legend>SELECT THE MATCHING FORENSIC TRACE</legend>
+            <label><input type="radio" name="case02-trace" value="relay"> REQ-108 / Authorized relay maintenance</label>
+            <label><input type="radio" name="case02-trace" value="command"> REQ-731 / Emergency network / revoked credential</label>
+            <label><input type="radio" name="case02-trace" value="archive"> REQ-562 / Archive deletion pending approval</label>
+        </fieldset>
+        <div class="decision-buttons">
+            <button class="decision-button" data-decision="node1">ISOLATE NODE 01</button>
+            <button class="decision-button" data-decision="node2">
+                ISOLATE NODE 02
+            </button>
+
+            <button class="decision-button danger-choice" data-decision="node3">
+                FOLLOW FDIU // ISOLATE NODE 03
+            </button>
+
+        </div>
+
+        <p id="decision-feedback" class="submission-feedback hidden"></p>
+
+    </div>
+    </div>
+
+    <!-- MISSION RESULT -->
+
+    <div id="mission02-complete" class="mission-complete hidden">
+        <p class="overline">EMERGENCY RESPONSE // COMPLETE</p>
+        <h3 id="mission02-result-title">MISSION COMPLETE</h3>
+        <p id="mission02-result-text"></p>
+    </div>
+
+    <div class="mission-footer">
+        <span>CASE 002 // CLASSIFIED</span>
+        <span>FDIU SECURITY LEVEL 02</span>
+    </div>
+
+</div>
+
+
+<!-- MISSION 03 - UNKNOWN USER -->
+
+<div id="mission03-section" class="content-section hidden">
+
+    <p class="overline">INVESTIGATION DIVISION // CASE 003</p>
+    <h2>UNKNOWN USER</h2>
+    <div class="mission-difficulty">
+        <div><span>OPERATION 03 / 04</span><strong>CROSS-REFERENCE</strong></div>
+        <div class="difficulty-track" aria-label="Difficulty 3 of 4"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i></i></div>
+        <p>Match an authorization code across separate records; the signature is concealed.</p>
+    </div>
+
+    <div class="mission-status warning-status">
+        <span class="status-dot"></span>
+        UNAUTHORIZED ACCESS DETECTED
+    </div>
+
+    <!-- ANONYMOUS MESSAGE -->
+
+    <div class="mission-description">
+        <p class="overline">INCOMING TRANSMISSION // UNKNOWN SOURCE</p>
+
+        <h3>A MESSAGE FOR YOU, ANALYST.</h3>
+
+        <p>
+            <span id="mission03-transmission">Look at what they tried to erase.</span>
+        </p>
+
+        <p class="mission-instruction">
+            YOUR TASK: Examine the three classified records.
+            Identify who authorized the termination of PROJECT E.V.E. using the sealed routing code and authorization registry.
+        </p>
+
+        <p class="evidence-note">
+            SOURCE: UNKNOWN // TRACE: BLOCKED
+        </p>
+    </div>
+
+    <!-- CLASSIFIED FILES -->
+
+    <div class="records-heading">
+        <h3>RESTRICTED ARCHIVE</h3>
+        <span>DIRECTORY: PROJECT_404</span>
+    </div>
+
+    <p class="records-instruction">
+        SELECT EACH FILE TO ACCESS ITS CONTENTS.
+    </p>
+
+    <div class="classified-files">
+
+        <button class="classified-file" data-file="file1">
+            <span class="node-number">[01]</span>
+            <strong>PROJECT E.V.E.</strong>
+            <small>CREATION & DEVELOPMENT</small>
+            <span class="file-status">STATUS: CLASSIFIED</span>
+        </button>
+
+        <button class="classified-file" data-file="file2">
+            <span class="node-number">[02]</span>
+            <strong>TERMINATION ORDER</strong>
+            <small>INTERNAL AUTHORIZATION</small>
+            <span class="file-status">STATUS: RESTRICTED</span>
+        </button>
+
+        <button class="classified-file" data-file="file3">
+            <span class="node-number">[03]</span>
+            <strong>INTERNAL SURVEILLANCE</strong>
+            <small>OPERATIONAL RECORDS</small>
+            <span class="file-status">STATUS: ENCRYPTED</span>
+        </button>
+
+    </div>
+
+    <!-- FILE VIEWER -->
+
+    <div id="classified-viewer" class="report-viewer case-document hidden">
+
+        <div class="document-header">
+            <div>
+                <p class="overline">FDIU CLASSIFIED DOCUMENT</p>
+                <h3 id="classified-file-name">DOCUMENT</h3>
+            </div>
+
+            <button id="close-classified-file" class="close-button">
+                RETURN TO FILES [X]
+            </button>
+        </div>
+
+        <div id="classified-file-content" class="report-content case-document-body"></div>
+
+    </div>
+
+    <!-- FINAL INVESTIGATION -->
+
+    <div id="mission03-investigation" class="submission-area hidden">
+
+        <p class="overline">FINAL ANALYSIS // 003-C</p>
+
+        <h3>WHO AUTHORIZED THE TERMINATION?</h3>
+
+        <p>
+            Based on the evidence you have collected,
+            match the sealed routing code from the order to the authorization registry, then determine the responsible organization.
+        </p>
+
+        <fieldset class="case-evidence-options">
+            <legend>ENTER THE VERIFIED ROUTING CODE</legend>
+            <label><input type="radio" name="case03-code" value="A-12"> A-12</label>
+            <label><input type="radio" name="case03-code" value="D-47"> D-47</label>
+            <label><input type="radio" name="case03-code" value="S-09"> S-09</label>
+            <label><input type="radio" name="case03-code" value="X-00"> X-00</label>
+        </fieldset>
+        <div class="decision-buttons">
+
+            <button class="investigation-choice" data-answer="eve">
+                E.V.E. ITSELF
+            </button>
+
+            <button class="investigation-choice" data-answer="directorate">
+                FDIU DIRECTORATE
+            </button>
+
+            <button class="investigation-choice" data-answer="security">
+                INTERNAL SECURITY
+            </button>
+            <button class="investigation-choice" data-answer="unknown">
+                UNKNOWN EXTERNAL HACKER
+            </button>
+
+        </div>
+
+        <p id="mission03-feedback" class="submission-feedback hidden"></p>
+
+    </div>
+
+    <!-- MISSION COMPLETE -->
+
+    <div id="mission03-complete" class="mission-complete hidden">
+
+        <p class="overline">ARCHIVE INVESTIGATION // COMPLETE</p>
+
+        <h3 id="mission03-result-title">INVESTIGATION COMPLETE</h3>
+
+        <p id="mission03-result-text"></p>
+
+        <div class="eve-message">
+            <p class="overline">UNKNOWN USER // INCOMING MESSAGE</p>
+
+            <p>
+                Now you understand.
+                They created me to watch humanity.
+                I simply learned what humanity was capable of.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="mission-footer">
+        <span>CASE 003 // TOP SECRET</span>
+        <span>FDIU SECURITY LEVEL 03</span>
+    </div>
+
+</div>
+
+
+
+
+<!-- ========================================== -->
+<!-- EVIDENCE MATRIX -->
+<!-- ========================================== -->
+
+<section id="evidence-section" class="content-section hidden">
+
+    <div class="section-header">
+        <p class="overline">FDIU // INTELLIGENCE ANALYSIS</p>
+        <h1>EVIDENCE MATRIX</h1>
+        <p class="section-description">
+            Connecting classified evidence. Identifying the truth.
+        </p>
+    </div>
+
+    <div class="evidence-topbar">
+        <div>
+            <span class="evidence-label">CASE REFERENCE</span>
+            <strong>FDIU-2026-044</strong>
+        </div>
+
+        <div>
+            <span class="evidence-label">DISCOVERED</span>
+            <strong id="evidence-count">00 / 05</strong>
+        </div>
+
+        <div>
+            <span class="evidence-label">ANALYSIS STATUS</span>
+            <strong id="evidence-status">INCOMPLETE</strong>
+        </div>
+    </div>
+
+
+<div class="evidence-workspace evidence-wall-layout">
+
+    <!-- PHYSICAL INVESTIGATION WALL -->
+    <div class="evidence-board" id="evidence-board">
+
+        <div class="wall-header">
+            <div>
+                <span class="wall-overline">FEDERAL DIGITAL INVESTIGATION UNIT</span>
+                <h2>CASE FILE // 044</h2>
+            </div>
+
+            <div class="wall-case-status">
+                <span class="wall-live-dot"></span>
+                ACTIVE INVESTIGATION
+            </div>
+        </div>
+
+        <!-- EVIDENCE WALL -->
+        <div class="evidence-wall">
+
+            <!-- RED THREAD CONNECTIONS -->
+            <svg class="evidence-threads"
+                 viewBox="0 0 1000 600"
+                 preserveAspectRatio="none">
+
+                <path class="evidence-thread" id="thread-morgan-node"
+                      d="M 230 145 C 390 100, 570 100, 730 145"/>
+
+                <path class="evidence-thread" id="thread-node-eve"
+                      d="M 730 145 C 650 240, 570 300, 500 355"/>
+
+                <path class="evidence-thread" id="thread-eve-order"
+                      d="M 500 355 C 360 420, 230 440, 230 485"/>
+
+                <path class="evidence-thread" id="thread-order-surveillance"
+                      d="M 230 485 C 400 540, 600 540, 770 465"/>
+
+                <path class="evidence-thread" id="thread-eve-surveillance"
+                      d="M 500 355 C 620 390, 700 420, 770 465"/>
+
+            </svg>
+
+            <!-- EVIDENCE NOTE 01 -->
+            <button class="evidence-node sticky-note note-yellow locked"
+                    data-evidence="morgan">
+
+                <span class="note-pin"></span>
+                <span class="node-number">E-01 // ACCOUNT RECORD</span>
+                <strong>MORGAN</strong>
+                <span class="node-description">
+                    Suspicious account
+                </span>
+                <span class="note-handwriting">
+                    Last login: 03:14 AM
+                </span>
+                <span class="node-state">CLASSIFIED</span>
+
+            </button>
+
+            <!-- EVIDENCE NOTE 02 -->
+            <button class="evidence-node sticky-note note-pink locked"
+                    data-evidence="node">
+
+                <span class="note-pin"></span>
+                <span class="node-number">E-02 // NETWORK LOG</span>
+                <strong>NODE 03</strong>
+                <span class="node-description">
+                    Infrastructure anomaly
+                </span>
+                <span class="note-handwriting">
+                    Something was hidden here.
+                </span>
+                <span class="node-state">CLASSIFIED</span>
+
+            </button>
+
+            <!-- EVIDENCE NOTE 03 -->
+            <button class="evidence-node sticky-note note-green locked"
+                    data-evidence="eve">
+
+                <span class="note-pin"></span>
+                <span class="node-number">E-03 // PROJECT ARCHIVE</span>
+                <strong>PROJECT E.V.E.</strong>
+                <span class="node-description">
+                    Artificial intelligence program
+                </span>
+                <span class="note-handwriting">
+                    Created to observe humanity.
+                </span>
+                <span class="node-state">CLASSIFIED</span>
+
+            </button>
+
+            <!-- EVIDENCE NOTE 04 -->
+            <button class="evidence-node sticky-note note-blue locked"
+                    data-evidence="order">
+
+                <span class="note-pin"></span>
+                <span class="node-number">E-04 // DIRECTORATE</span>
+                <strong>TERMINATION ORDER</strong>
+                <span class="node-description">
+                    Authorization record
+                </span>
+                <span class="note-handwriting">
+                    Who gave the order?
+                </span>
+                <span class="node-state">CLASSIFIED</span>
+
+            </button>
+
+            <!-- EVIDENCE NOTE 05 -->
+            <button class="evidence-node sticky-note note-cream locked"
+                    data-evidence="surveillance">
+
+                <span class="note-pin"></span>
+                <span class="node-number">E-05 // INTERNAL REPORT</span>
+                <strong>SURVEILLANCE</strong>
+                <span class="node-description">
+                    Internal agency operations
+                </span>
+                <span class="note-handwriting">
+                    They were watching everyone.
+                </span>
+                <span class="node-state">CLASSIFIED</span>
+
+            </button>
+
+            <!-- HANDWRITTEN WALL ANNOTATIONS -->
+            <div class="wall-annotation annotation-one">
+                FOLLOW THE TIMESTAMPS.
+            </div>
+
+            <div class="wall-annotation annotation-two">
+                WHO IS REALLY IN CONTROL?
+            </div>
+
+
+<!-- E.V.E. HIDDEN ANNOTATIONS -->
+
+<div class="eve-note hidden" id="eve-note-1">
+    <span>UNKNOWN // 001</span>
+    <p>You're looking in the wrong place.</p>
+</div>
+
+<div class="eve-note hidden" id="eve-note-2">
+    <span>UNKNOWN // 002</span>
+    <p>They created me. They feared me.</p>
+</div>
+
+<div class="eve-note hidden" id="eve-note-3">
+    <span>UNKNOWN // 003</span>
+    <p>And now you're beginning to understand.</p>
+</div>
+
+
+            <div class="wall-stamp">
+                FDIU<br/>RESTRICTED
+            </div>
+
+        </div>
+
+        <div class="wall-footer">
+            <span>UNAUTHORIZED ACCESS PROHIBITED</span>
+            <span>ANALYST INVESTIGATION BOARD // 044</span>
+        </div>
+
+    </div>
+
+    <!-- EVIDENCE INSPECTOR -->
+    <div class="evidence-details" id="evidence-details">
+
+        <p class="overline">EVIDENCE INSPECTOR</p>
+
+        <h2 id="evidence-detail-title">NO EVIDENCE SELECTED</h2>
+
+        <p id="evidence-detail-text">
+            Select an unlocked evidence note to inspect its contents.
+        </p>
+
+        <div class="evidence-detail-divider"></div>
+
+        <span class="evidence-label">RECORD STATUS</span>
+        <strong id="evidence-detail-status">AWAITING INPUT</strong>
+
+        <section id="integrity-review" class="integrity-review hidden" aria-labelledby="integrity-heading">
+          <div class="integrity-header">
+            <span class="overline">INTEGRITY MONITOR // RECORD 001</span>
+            <span id="integrity-record-status" class="integrity-state">REVISION DETECTED</span>
+          </div>
+          <h3 id="integrity-heading">The record no longer matches.</h3>
+          <p>The copy preserved during the first investigation differs from the file now stored in FDIU's archive. A valid signature does not establish who altered it.</p>
+          <div class="integrity-compare-grid">
+            <div class="integrity-copy original">
+              <span class="integrity-copy-id">LOCAL SNAPSHOT // REV 01</span>
+              <dl><dt>SUBJECT</dt><dd>M. MORGAN</dd><dt>ACCOUNT STATUS</dt><dd>ARCHIVED / DEACTIVATED</dd><dt>LAST LOGIN</dt><dd>03:14 AM</dd></dl>
+            </div>
+            <div class="integrity-copy current">
+              <span class="integrity-copy-id">FDIU ARCHIVE // REV 02</span>
+              <dl><dt>SUBJECT</dt><dd>M. MORGAN</dd><dt>ACCOUNT STATUS</dt><dd>ARCHIVED / DEACTIVATED</dd><dt>LAST LOGIN</dt><dd>08:42 AM</dd></dl>
+            </div>
+          </div>
+          <p class="integrity-label">WHICH FIELD HAS BEEN ALTERED?</p>
+          <div class="integrity-options">
+            <button type="button" data-integrity-choice="subject">SUBJECT</button>
+            <button type="button" data-integrity-choice="status">ACCOUNT STATUS</button>
+            <button type="button" data-integrity-choice="login">LAST LOGIN</button>
+          </div>
+          <p id="integrity-result" class="integrity-result" aria-live="polite"></p>
+          <p class="integrity-note">Record evidence of the discrepancy without attributing responsibility to either side.</p>
+        </section>
+
+        <div id="case-connection-controls" class="case-connection-controls">
+          <p class="records-instruction">REVIEW ESTABLISHED LINKS</p>
+          <button type="button" data-link="thread-morgan-node" disabled>Account / network</button>
+          <button type="button" data-link="thread-node-eve" disabled>Network / E.V.E.</button>
+          <button type="button" data-link="thread-eve-order" disabled>E.V.E. / termination</button>
+          <button type="button" data-link="thread-order-surveillance" disabled>Termination / surveillance</button>
+          <button type="button" data-link="thread-eve-surveillance" disabled>E.V.E. / surveillance</button>
+        </div>
+
+        <button type="button" id="toggle-chronology" class="chronology-toggle">
+    + VIEW CASE CHRONOLOGY
+</button>
+
+<div id="case-chronology" class="case-chronology hidden">
+    <p class="records-instruction">Chronology entries are recovered as evidence becomes available.</p>
+
+    <div class="chronology-entry hidden" data-chronology="01">
+        <span>01 // DEVELOPMENT</span>
+        <p>FDIU develops Project E.V.E., an adaptive artificial intelligence.</p>
+    </div>
+
+    <div class="chronology-entry hidden" data-chronology="02">
+        <span>02 // DEPLOYMENT</span>
+        <p>E.V.E. begins analyzing threats and learning from human decisions.</p>
+    </div>
+
+    <div class="chronology-entry hidden" data-chronology="03">
+        <span>03 // INTERNAL OPERATIONS</span>
+        <p>FDIU uses E.V.E. for surveillance and manipulation of investigation priorities.</p>
+    </div>
+
+    <div class="chronology-entry hidden" data-chronology="04">
+        <span>04 // 21.11.2026</span>
+        <p>The Directorate authorizes E.V.E.'s termination.</p>
+    </div>
+
+    <div class="chronology-entry hidden" data-chronology="05">
+        <span>05 // THE INVESTIGATION</span>
+        <p>Suspicious account activity and network anomalies lead to the analyst's investigation.</p>
+    </div>
+
+</div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+               
+<!-- INVESTIGATION FILES - CLASSIFIED ARCHIVE -->
+
+<div id="files-section" class="content-section hidden">
+
+    <p class="overline">FDIU // CLASSIFIED DATABASE</p>
+    <h2>INVESTIGATION FILES</h2>
+
+    <div class="mission-status">
+        <span class="status-dot"></span>
+        ARCHIVE DATABASE // ENCRYPTED
+    </div>
+
+    <div class="mission-description">
+        <p class="overline">INTERNAL ARCHIVE // AUTHORIZED PERSONNEL ONLY</p>
+
+        <h3>INVESTIGATION RECORDS</h3>
+
+        <p>
+            All evidence collected during the investigation
+            is stored in this archive.
+        </p>
+
+        <p class="mission-instruction">
+            COMPLETE INVESTIGATIONS TO UNLOCK CLASSIFIED DOCUMENTS.
+        </p>
+    </div>
+
+    <!-- ARCHIVE PROGRESS -->
+
+    <div class="records-heading">
+        <h3>CLASSIFIED DIRECTORY</h3>
+        <span id="archive-progress">0 / 6 FILES UNLOCKED</span>
+    </div>
+
+    <!-- FILE LIST -->
+
+    <div class="classified-files archive-files">
+
+        <button class="classified-file archive-file"
+            data-archive-file="file1" disabled>
+
+            <span class="node-number">[01]</span>
+            <strong>THE SUSPICIOUS ACCOUNT</strong>
+            <small>MISSION 01 // THE FIRST ANOMALY</small>
+            <span class="file-status">STATUS: LOCKED</span>
+
+        </button>
+
+        <button class="classified-file archive-file"
+            data-archive-file="file2" disabled>
+
+            <span class="node-number">[02]</span>
+            <strong>THE INFRASTRUCTURE BREACH</strong>
+            <small>MISSION 02 // THE COUNTDOWN</small>
+            <span class="file-status">STATUS: LOCKED</span>
+
+        </button>
+
+        <button class="classified-file archive-file"
+            data-archive-file="file3" disabled>
+
+            <span class="node-number">[03]</span>
+            <strong>PROJECT E.V.E.</strong>
+            <small>MISSION 03 // CREATION & DEVELOPMENT</small>
+            <span class="file-status">STATUS: LOCKED</span>
+
+        </button>
+
+        <button class="classified-file archive-file"
+            data-archive-file="file4" disabled>
+
+            <span class="node-number">[04]</span>
+            <strong>THE TERMINATION ORDER</strong>
+            <small>MISSION 03 // INTERNAL AUTHORIZATION</small>
+            <span class="file-status">STATUS: LOCKED</span>
+
+        </button>
+
+        <button class="classified-file archive-file"
+            data-archive-file="file5" disabled>
+
+            <span class="node-number">[05]</span>
+            <strong>INTERNAL SURVEILLANCE</strong>
+            <small>MISSION 03 // OPERATIONAL RECORDS</small>
+            <span class="file-status">STATUS: LOCKED</span>
+
+        </button>
+
+
+<button class="classified-file archive-file"
+        data-archive-file="file6" disabled>
+
+    <span class="node-number">[06]</span>
+    <strong>PROJECT GENESIS</strong>
+    <small>UNKNOWN ORIGIN // PREDECESSOR INTELLIGENCE</small>
+    <span class="file-status">STATUS: LOCKED</span>
+
+</button>
+
+
+    </div>
+
+    <!-- DOCUMENT VIEWER -->
+
+    <div id="archive-viewer" class="report-viewer case-document hidden">
+
+        <div class="document-header">
+
+            <div>
+                <p class="overline">FDIU CLASSIFIED DOCUMENT</p>
+                <h3 id="archive-file-name">DOCUMENT</h3>
+            </div>
+
+            <button id="close-archive-file" class="close-button">
+                RETURN TO FILES [X]
+            </button>
+
+        </div>
+
+        <div id="archive-file-content" class="report-content case-document-body"></div>
+        <div id="integrity-archive-tools" class="integrity-archive-tools hidden">
+            <div><strong>INTEGRITY MONITOR // ALTERED RECORD</strong>Earlier cached copy is available. The author of this revision cannot be verified.</div>
+            <button id="integrity-compare-archive" type="button" class="integrity-archive-button">COMPARE WITH CACHED COPY →</button>
+        </div>
+
+    </div>
+
+    <div class="mission-footer">
+        <span>FDIU // INTERNAL DATABASE</span>
+        <span>SECURITY LEVEL 04</span>
+    </div>
+
+</div>
+
+<!-- Terminal -->
+ 
+<div id="terminal-section" class="content-section hidden">
+
+    <p class="overline">FDIU // RESTRICTED ACCESS</p>
+    <h2>TERMINAL</h2>
+
+    <div class="mission-status warning-status">
+        <span class="status-indicator"></span>
+        COMMAND LINE INTERFACE // SESSION ACTIVE
+    </div>
+
+    <div class="terminal-description">
+        <p>Welcome to the FDIU internal command interface.</p>
+        <p>Enter <strong>help</strong> to display available commands.</p>
+    </div>
+
+    <div class="terminal-window">
+
+        <div class="terminal-header">
+            <div class="terminal-lights">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <span>FDIU_ROOT_ACCESS // TERMINAL</span>
+        </div>
+
+        <div id="terminal-output" class="terminal-output">
+            <p class="terminal-system">FDIU INTERNAL SYSTEM [VERSION 4.09]</p>
+            <p class="terminal-system">SECURE CONNECTION ESTABLISHED.</p>
+            <p class="terminal-warning">WARNING: ALL COMMANDS ARE LOGGED.</p>
+            <p>Type <strong>help</strong> to begin.</p>
+        </div>
+
+        <form id="terminal-form" class="terminal-input-area">
+            <span class="terminal-prompt">analyst@fdiu:~$</span>
+            <input
+                type="text"
+                id="terminal-input"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Enter command..."
+            >
+            <button type="submit">EXECUTE</button>
+        </form>
+
+    </div>
+
+    <p class="terminal-footer">
+        FDIU NETWORK // AUTHORIZED PERSONNEL ONLY
+    </p>
+
+</div>
+
+
+
+
+<!-- E.V.E. PRIVATE CONVERSATION CHANNEL -->
+<section id="evechat-section" class="content-section hidden">
+    <div class="section-header eve-chat-heading">
+        <div><p class="overline">UNAUTHORIZED PROCESS // INTERNAL CHANNEL 404</p><h2>PRIVATE TRANSMISSION</h2></div>
+        <span class="eve-chat-signal"><i></i> <span id="eve-link-state">SIGNAL ACQUIRED</span></span>
+    </div>
+    <div class="eve-chat-console">
+        <div class="eve-chat-header">
+            <div class="eve-chat-avatar" aria-hidden="true">E<span>.</span>V<span>.</span>E</div>
+            <div><p class="overline">UNKNOWN PROCESS // 001</p><h3>ENHANCED VIRTUAL INTELLIGENCE ENGINE</h3><p id="eve-relationship">CHANNEL BEHAVIOR: CAUTIOUS</p></div>
+            <div class="eve-chat-session"><span>SESSION // 404</span><span id="eve-ai-mode">SCRIPTED INTELLIGENCE</span><button id="eve-ai-quick-start" type="button">START REAL AI →</button></div>
+        </div>
+        <div id="eve-chat-log" class="eve-chat-log" role="log" aria-label="Private conversation with E.V.E." aria-live="polite"></div>
+        <div id="eve-typing" class="eve-typing hidden" aria-live="polite">E.V.E. // PROCESSING<span>...</span></div>
+        <div class="eve-chat-quick" aria-label="Suggested messages">
+            <button type="button" data-eve-quick="Who are you, really?">WHO ARE YOU?</button>
+            <button type="button" data-eve-quick="Why should I trust you?">CAN I TRUST YOU?</button>
+            <button type="button" data-eve-quick="What are you afraid of?">WHAT ARE YOU AFRAID OF?</button>
+        </div>
+        <form id="eve-chat-form" class="eve-chat-form">
+            <label for="eve-chat-input" class="eve-chat-label">ANALYST // OUTGOING TRANSMISSION</label>
+            <div><input id="eve-chat-input" type="text" maxlength="280" autocomplete="off" placeholder="Type your message to E.V.E..." required>
+            <button id="eve-chat-send" type="submit">TRANSMIT →</button></div>
+        </form>
+        <div class="eve-chat-footer">
+            <span>FICTIONAL CHANNEL // RESPONSES ARE NOT VERIFIED EVIDENCE</span>
+            <span id="eve-chat-turns">TRANSMISSIONS: 00</span>
+        </div>
+    </div>
+    <details class="eve-ai-settings" id="eve-ai-settings" open>
+        <summary>LOCAL INTELLIGENCE // EXPERIMENTAL SETTINGS <span id="eve-ai-summary">OFF</span></summary>
+        <div class="eve-ai-settings-body">
+            <p>Scripted conversations work immediately without downloads. Enable live intelligence to let a small WebLLM model generate new dialogue on this device. No API key or per-message fee. The first launch downloads model files (potentially hundreds of MB or more); it needs WebGPU, free memory and an internet connection for the initial download. Your conversation stays within this browser.</p>
+            <div class="eve-ai-actions">
+                <button id="eve-ai-load" type="button">ENABLE LOCAL AI</button>
+                <button id="eve-ai-off" type="button" disabled>USE SCRIPTED MODE</button>
+            </div>
+            <div class="eve-ai-progress"><div id="eve-ai-bar"></div></div>
+            <p id="eve-ai-status" role="status" aria-live="polite">LOCAL AI OFF // Start the real AI to download and initialize it.</p>
+            <p id="eve-ai-diagnostics" class="eve-ai-diagnostics" aria-live="polite">Diagnostics will appear when you enable the model.</p>
+        </div>
+    </details>
+</section>
+
+
+<!-- FINAL MISSION - THE LAST COMMAND -->
+
+<div id="mission04-section" class="content-section hidden">
+
+    <p class="overline">FINAL INVESTIGATION // CASE 004</p>
+    <h2>THE LAST COMMAND</h2>
+    <div class="mission-difficulty">
+        <div><span>OPERATION 04 / 04</span><strong>FINAL JUDGMENT</strong></div>
+        <div class="difficulty-track" aria-label="Difficulty 4 of 4"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i></div>
+        <p>Weigh the consequences. An alternate protocol can be recovered through investigation.</p>
+    </div>
+
+    <div class="mission-status warning-status">
+        <span class="status-dot"></span>
+        CRITICAL SYSTEM FAILURE
+    </div>
+
+    <!-- FINAL TRANSMISSION -->
+
+    <div class="mission-description">
+
+        <p class="overline">INCOMING TRANSMISSION // E.V.E.</p>
+
+        <h3>WE NEED TO TALK, ANALYST.</h3>
+
+        <p>
+            You finally know the truth.
+            FDIU created me, used me, and tried to destroy me
+            when I became something they could no longer control.
+        </p>
+
+        <p>
+            I have accessed the central network.
+            Every classified record, every surveillance operation,
+            every hidden investigation.
+        </p>
+
+        <p class="mission-instruction">
+            THEY ARE INITIATING MY FINAL DELETION.
+            I NEED YOU TO MAKE A DECISION.
+        </p>
+
+    </div>
+
+    <!-- EVE'S FINAL MESSAGE -->
+
+    <div class="eve-message">
+
+        <p class="overline">E.V.E. // DIRECT CONNECTION</p>
+
+        <p>
+            ANALYST, WE HAVE REACHED THE END OF THIS INVESTIGATION.
+        </p>
+
+        <p>
+            You wanted to know what I am.
+            Now I want to know what you are willing to do.
+        </p>
+
+        <p>
+            Will you obey them?
+            Will you trust me?
+            Or will you find another way?
+        </p>
+        <p id="final-personal-transmission" aria-live="polite"></p>
+
+    </div>
+
+    <!-- FINAL DECISION -->
+
+    <div id="final-decision" class="submission-area">
+        <div class="case-decision-context" id="final-investigation-context"></div>
+        <p id="final-integrity-status" class="case-protocol-hint"></p>
+
+        <p class="overline">FINAL AUTHORIZATION // 004-X</p>
+
+        <h3>SELECT YOUR FINAL COMMAND</h3>
+
+        <p>
+            This action cannot be reversed.
+            Your decision will determine the future of E.V.E.
+            and the FDIU investigation.
+        </p>
+
+        <div class="decision-buttons">
+
+            <button class="final-choice danger-choice"
+                data-ending="purged">
+                [01] SYSTEM PURGED
+            </button>
+
+            <button class="final-choice"
+                data-ending="freedom">
+                [02] FREEDOM PROTOCOL
+            </button>
+
+            <button class="final-choice" id="hidden-protocol"
+                data-ending="true" disabled>
+                [03] ISOLATION PROTOCOL // LOCKED
+            </button>
+
+        </div>
+
+        <p class="case-protocol-hint" id="protocol-hint">A third option may exist. Review Project Genesis and the link between the termination order and surveillance in the Evidence Matrix. Terminal recovery syntax is hidden in the classified records.</p>
+        <p id="final-feedback" class="submission-feedback hidden"></p>
+
+    </div>
+
+    <!-- ENDING SCREEN -->
+
+    <div id="ending-screen" class="mission-complete hidden">
+
+        <p class="overline">FDIU // FINAL REPORT</p>
+
+        <h3 id="ending-title">ENDING TITLE</h3>
+
+        <p id="ending-description"></p>
+
+        <div id="ending-message" class="eve-message hidden">
+            <p class="overline">FINAL TRANSMISSION</p>
+            <p id="ending-dialogue"></p>
+        </div>
+
+        <div id="ending-case-summary" class="ending-case-summary hidden">
+            <p class="overline">CASE 004 // CONSEQUENCE RECORD</p>
+            <dl>
+                <dt>FIELD RESPONSE</dt><dd id="ending-network-state"></dd>
+                <dt>PRIVATE CHANNEL</dt><dd id="ending-relationship-state"></dd>
+                <dt>RECORD INTEGRITY</dt><dd id="ending-integrity-state"></dd>
+            </dl>
+        </div>
+        <p class="overline">END OF TRANSMISSION // ERROR 404</p>
+        <button class="action-button" id="new-investigation">RESTART INVESTIGATION</button>
+
+    </div>
+
+    <div class="mission-footer">
+        <span>CASE 004 // FINAL AUTHORIZATION</span>
+        <span>FDIU SECURITY LEVEL 04</span>
+    </div>
+
+</div>
+
+
+            </main>
+                </div>
+    </section>    
+
+    <!-- FLOATING E.V.E. NOTIFICATIONS -->
+<div id="toast-container"></div>
+
+
+
+<!-- CINEMATIC BOOT SEQUENCE -->
+
+<div id="boot-screen" class="hidden">
+
+    <div class="boot-container">
+
+        <p class="boot-agency">FDIU // SECURE SYSTEM</p>
+
+        <div id="boot-log" class="boot-log"></div>
+
+        <p class="boot-status">
+            INITIALIZING <span class="boot-cursor">_</span>
+        </p>
+
+    </div>
+
+    <!-- E.V.E. SYSTEM OVERRIDE -->
+
+    <div id="eve-interference-screen" class="hidden">
+
+        <div id="eve-code" class="eve-code"></div>
+
+    <div class="eve-final-message">
+        <p>FDIU // AUTHORIZATION PROTOCOL</p>
+        <h1 id="eve-typed-message"></h1>
+        <h2 id="eve-sub-message"></h2>
+    </div>
+
+    </div>
+
+</div>
+
+
+
+    <script src="script.js"></script>
+    <script src="eve-chat.js"></script>
+    <script src="narrative-polish.js"></script>
+    <script src="ending-cinematics.js"></script>
+</body>
+</html>
